@@ -807,15 +807,15 @@ index.html<!DOCTYPE html>
                 <input type="hidden" id="selectedServiceInput" name="service" value="">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Как к вам обращаться?</label>
-                    <input type="text" required placeholder="Ваше имя" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" name="parentName" required placeholder="Ваше имя" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Возраст ребёнка</label>
-                    <input type="text" required placeholder="Например: 10 лет (4 класс)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" name="childAge" required placeholder="Например: 10 лет (4 класс)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Телефон или Telegram для связи</label>
-                    <input type="text" required placeholder="+7 (___) ___-__-__ или @username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" name="contact" required placeholder="+7 (___) ___-__-__ или @username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <button type="submit" class="w-full bg-brand-navy hover:bg-slate-800 text-white font-heading font-bold text-sm py-3.5 rounded-xl shadow-md transition-colors cursor-pointer">
                     Отправить заявку
@@ -889,18 +889,62 @@ index.html<!DOCTYPE html>
         }
 
         // Обработка обеих форм записи
-        document.getElementById('inlineBookingForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            this.reset();
-            showSuccessToast();
+        async function sendBookingForm(form, isModal = false) {
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = 'Отправка...';
+
+    const formData = new FormData(form);
+
+    const data = {
+        parentName: formData.get('parentName') || '',
+        childAge: formData.get('childAge') || '',
+        messenger: formData.get('messenger') || '',
+        contact: formData.get('contact') || '',
+        service: formData.get('service') || 'Запись с главной формы'
+    };
+
+    try {
+        const response = await fetch('/.netlify/functions/send-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
         });
 
-        document.getElementById('modalBookingForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            this.reset();
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error('Не удалось отправить заявку');
+        }
+
+        form.reset();
+
+        if (isModal) {
             closeBookingModal();
-            showSuccessToast();
-        });
-    </script>
-</body>
-</html>
+        }
+
+        showSuccessToast();
+
+    } catch (error) {
+        alert('Не удалось отправить заявку. Попробуйте ещё раз.');
+    } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+
+document.getElementById('inlineBookingForm')
+    .addEventListener('submit', function(e) {
+        e.preventDefault();
+        sendBookingForm(this);
+    });
+
+document.getElementById('modalBookingForm')
+    .addEventListener('submit', function(e) {
+        e.preventDefault();
+        sendBookingForm(this, true);
+    });
