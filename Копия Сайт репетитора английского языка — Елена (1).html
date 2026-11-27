@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елена Вячеславовна — Репетитор английского языка для детей 6–17 лет (Онлайн)</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter и Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#14284B',
+                            blue: '#2563EB',
+                            light: '#EFF6FF',
+                            yellow: '#FACC15',
+                            yellowHover: '#EAB308',
+                            cream: '#FFFBEB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавные кастомные тени и паттерн фона */
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-yellow selection:text-brand-navy">
+
+    <!-- Навигация -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Логотип / Имя -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-brand-navy text-brand-yellow flex items-center justify-center font-heading font-extrabold text-xl shadow-sm group-hover:scale-105 transition-transform">
+                    EN
+                </div>
+                <div>
+                    <span class="block font-heading font-bold text-brand-navy text-base sm:text-lg leading-tight">Елена Вячеславовна</span>
+                    <span class="block text-xs text-slate-500 font-medium">Репетитор английского • Онлайн</span>
+                </div>
+            </a>
+
+            <!-- Десктопное меню -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#results" class="hover:text-brand-navy transition-colors">Результаты</a>
+                <a href="#about" class="hover:text-brand-navy transition-colors">Дипломы и опыт</a>
+                <a href="#prices" class="hover:text-brand-navy transition-colors">Прайс-лист</a>
+                <a href="#reviews" class="hover:text-brand-navy transition-colors">Отзывы</a>
+            </nav>
+
+            <!-- Кнопка записи в шапке -->
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal('Бесплатная диагностика-пробный урок')" class="bg-brand-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="calendar-check" class="w-4 h-4 text-brand-yellow"></i>
+                    <span>Пробный урок</span>
+                </button>
+                <!-- Мобильное меню кнопка -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Меню">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#results" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Результаты обучения</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Дипломы и опыт</a>
+            <a href="#prices" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Прайс-лист</a>
+            <a href="#reviews" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Отзывы учеников</a>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero Section) -->
+    <section class="hero-pattern relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Левая колонка: Оффер и регалии -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Бейдж возраста и формата -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-brand-navy text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+                        <span>ДЕТИ 6–17 ЛЕТ</span>
+                        <span class="text-slate-400">|</span>
+                        <span class="text-brand-yellow flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+                            ТОЛЬКО ОНЛАЙН (Zoom / Skype)
+                        </span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-navy leading-tight">
+                        Репетитор по <span class="text-blue-600">английскому языку</span> с результатом уже через 2–3 занятия
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Помогу ребёнку заговорить без страха и языкового барьера, подтянуть школьную программу, легко справляться с домашними заданиями и подготовиться к экзаменам.
+                    </p>
+
+                    <!-- Плашки преимуществ со скриншота -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto lg:mx-0 pt-1">
+                        <div class="bg-brand-navy text-white p-4 rounded-2xl flex items-center gap-3.5 shadow-md text-left">
+                            <span class="font-heading font-extrabold text-3xl text-brand-yellow shrink-0">10+</span>
+                            <div>
+                                <div class="font-bold text-sm uppercase tracking-wider">Лет опыта</div>
+                                <div class="text-xs text-slate-300">Дипломированный преподаватель</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm text-left">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-sm text-brand-navy">CAMBRIDGE TKT</div>
+                                <div class="text-xs text-slate-500">Международный сертификат</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Главный CTA блок -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openBookingModal('Первый урок бесплатно + план обучения')" class="w-full sm:w-auto bg-brand-yellow hover:bg-brand-yellowHover text-brand-navy font-heading font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg shadow-yellow-500/20 transition-all transform hover:-translate-y-0.5 flex flex-col items-center sm:items-start cursor-pointer">
+                            <span class="flex items-center gap-2">
+                                ПЕРВЫЙ УРОК БЕСПЛАТНО
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-sans font-medium text-brand-navy/80">Попробуйте занятия без риска + план обучения!</span>
+                        </button>
+                    </div>
+
+                    <!-- Локация -->
+                    <div class="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-slate-500 pt-1">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                        <span>г. Москва, пр. Воскресенские Ворота • Работа на удалённом доступе по всей России</span>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Визуальная карточка преподавателя -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Декоративный фон -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-brand-navy via-blue-600 to-brand-yellow rounded-3xl opacity-15 blur-lg"></div>
+                        
+                        <div class="relative bg-amber-50/80 border-2 border-white rounded-3xl p-5 sm:p-6 shadow-xl">
+                            <!-- Иллюстрация / Портрет преподавателя (SVG-аватар + информационная карточка) -->
+                            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-amber-100/70 to-amber-200/50 pt-6 px-4 flex flex-col items-center">
+                                <!-- Флаг Великобритании декоративный -->
+                                <div class="absolute top-3 right-3 bg-white/90 px-2.5 py-1 rounded-full text-xs font-bold text-brand-navy shadow-sm flex items-center gap-1.5">
+                                    <span>🇬🇧</span> English Tutor
+                                </div>
+                                <div class="absolute top-3 left-3 bg-emerald-500 text-white px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Идёт набор
+                                </div>
+
+                                <!-- Стильный SVG портрет преподавателя -->
+                                <svg viewBox="0 0 280 260" class="w-56 h-52 sm:w-64 sm:h-60 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Фон круга -->
+                                    <circle cx="140" cy="140" r="105" fill="#FEF3C7"/>
+                                    <!-- Волосы сзади -->
+                                    <path d="M78 125C78 72 105 45 140 45C175 45 202 72 202 125L212 245H68L78 125Z" fill="#9A6B42"/>
+                                    <!-- Пиджак -->
+                                    <path d="M62 255C65 210 95 190 140 190C185 190 215 210 218 255H62Z" fill="#14284B"/>
+                                    <!-- Белая блузка -->
+                                    <path d="M112 192L140 245L168 192H112Z" fill="#FFFFFF"/>
+                                    <!-- Шея -->
+                                    <rect x="126" y="162" width="28" height="34" rx="12" fill="#FCD5B8"/>
+                                    <!-- Жемчужное ожерелье -->
+                                    <path d="M118 192C126 202 154 202 162 192" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/>
+                                    <!-- Лицо -->
+                                    <path d="M100 112C100 84 118 68 140 68C162 68 180 84 180 112V132C180 156 162 174 140 174C118 174 100 156 100 132V112Z" fill="#FDE2CE"/>
+                                    <!-- Челка / пряди волос -->
+                                    <path d="M140 52C108 52 92 78 88 128L82 240H98L104 112C112 90 126 76 140 68C154 76 168 90 176 112L182 240H198L192 128C188 78 172 52 140 52Z" fill="#B07D4F"/>
+                                    <!-- Очки аккуратные -->
+                                    <circle cx="122" cy="118" r="14" stroke="#1E293B" stroke-width="2.2" fill="white" fill-opacity="0.15"/>
+                                    <circle cx="158" cy="118" r="14" stroke="#1E293B" stroke-width="2.2" fill="white" fill-opacity="0.15"/>
+                                    <line x1="136" y1="118" x2="144" y2="118" stroke="#1E293B" stroke-width="2.2"/>
+                                    <!-- Глаза -->
+                                    <circle cx="122" cy="118" r="3" fill="#1E293B"/>
+                                    <circle cx="158" cy="118" r="3" fill="#1E293B"/>
+                                    <!-- Брови -->
+                                    <path d="M112 102C116 99 124 99 129 102" stroke="#78502B" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M151 102C156 99 164 99 168 102" stroke="#78502B" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Нос и улыбка -->
+                                    <path d="M140 120V132L136 135" stroke="#E0A989" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M128 146C134 153 146 153 152 146" stroke="#D9777F" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+
+                                <!-- Плашка с именем -->
+                                <div class="w-full bg-white rounded-2xl p-3.5 shadow-md text-center -mt-3 mb-2 border border-slate-100">
+                                    <div class="font-heading font-extrabold text-brand-navy text-lg">ЕЛЕНА</div>
+                                    <div class="text-xs text-slate-500 font-medium">Дипломированный репетитор английского языка</div>
+                                </div>
+                            </div>
+
+                            <!-- Мини-акция в карточке -->
+                            <div class="mt-4 bg-white rounded-2xl p-3.5 border border-amber-200/80 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-xl">🔥</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-navy">Скидка 10% на курс</div>
+                                        <div class="text-[11px] text-slate-500">при записи после диагностики</div>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg shrink-0">
+                                    Места ограничены
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Результаты обучения (Скриншот 5) -->
+    <section id="results" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">
+                    Эффективная методика
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
+                    Результаты обучения
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Индивидуальный подход, мотивация и современные методики — это то, что помогает достигать реальных результатов!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Карточка 1 -->
+                <div class="bg-blue-50/70 border border-blue-100 rounded-3xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500 text-white flex items-center justify-center mb-4 shadow-sm">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Заговорит без страха</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Снимем языковой барьер в доброжелательной атмосфере. Ребёнок начнёт говорить с удовольствием.
+                    </p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="bg-emerald-50/70 border border-emerald-100 rounded-3xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center mb-4 shadow-sm">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Подготовка к школе и экзаменам</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Уверенное выполнение домашних заданий, подготовка к контрольным, ОГЭ и ЕГЭ без стресса.
+                    </p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="bg-amber-50/70 border border-amber-100 rounded-3xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400 text-brand-navy flex items-center justify-center mb-4 shadow-sm">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Прогресс через 2–3 занятия</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Улучшаются навыки чтения, понимания речи на слух, грамматики и расширяется словарный запас.
+                    </p>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="bg-purple-50/70 border border-purple-100 rounded-3xl p-6 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500 text-white flex items-center justify-center mb-4 shadow-sm">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Квалификация Cambridge TKT</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Профильное педагогическое образование (бакалавриат и магистратура) и международная сертификация.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Прайс-лист (Скриншот 1) -->
+    <section id="prices" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-navy bg-brand-yellow/40 px-3 py-1 rounded-full mb-3">
+                    Прозрачные условия
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
+                    Прайс-лист на занятия
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Выберите подходящий формат обучения. Все занятия проходят дистанционно в комфортной для ребёнка обстановке.
+                </p>
+            </div>
+
+            <!-- Карточка прайс-листа -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden divide-y divide-slate-100">
+                
+                <!-- Позиция 1: Диагностика (Акцентная) -->
+                <div class="p-5 sm:p-6 bg-gradient-to-r from-amber-50 to-yellow-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-yellow text-brand-navy flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy">Диагностика — пробный урок</h3>
+                                <span class="text-[11px] font-bold uppercase bg-brand-navy text-brand-yellow px-2 py-0.5 rounded-md">+ план обучения</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Определим уровень знаний, познакомимся и составим индивидуальную программу</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-13 sm:pl-0">
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl text-emerald-600">Бесплатно</span>
+                        <button onclick="openBookingModal('Диагностика-пробный урок (Бесплатно)')" class="bg-brand-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Записаться
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Позиция 2: Повышение успеваемости -->
+                <div class="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-brand-navy">Повышение успеваемости</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Устранение пробелов в грамматике, чтении и разговорной речи</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-13 sm:pl-0">
+                        <span class="font-heading font-bold text-lg sm:text-xl text-brand-navy">от 700 ₽</span>
+                        <button onclick="openBookingModal('Повышение успеваемости (от 700 ₽)')" class="border border-slate-300 hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Выбрать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Позиция 3: Помощь с домашней работой -->
+                <div class="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-brand-navy">Помощь с домашней работой</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Понятный разбор школьных тем, чтобы ребёнок научился делать ДЗ сам</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-13 sm:pl-0">
+                        <span class="font-heading font-bold text-lg sm:text-xl text-brand-navy">от 700 ₽</span>
+                        <button onclick="openBookingModal('Помощь с домашней работой (от 700 ₽)')" class="border border-slate-300 hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Выбрать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Позиция 4: Английский для детей в мини-группе -->
+                <div class="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-brand-navy">Английский для детей в мини-группе</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Интерактивные уроки со сверстниками, живое общение и игровая практика</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-13 sm:pl-0">
+                        <span class="font-heading font-bold text-lg sm:text-xl text-brand-navy">от 700 ₽</span>
+                        <button onclick="openBookingModal('Английский для детей в мини-группе (от 700 ₽)')" class="border border-slate-300 hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Выбрать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Позиция 5: Подготовка к контрольной или самостоятельной -->
+                <div class="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-brand-navy">Подготовка к контрольной или самостоятельной</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Отработка типовых заданий, тестов и экзаменационных форматов</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-13 sm:pl-0">
+                        <span class="font-heading font-bold text-lg sm:text-xl text-brand-navy">от 700 ₽</span>
+                        <button onclick="openBookingModal('Подготовка к контрольной или самостоятельной (от 700 ₽)')" class="border border-slate-300 hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Выбрать
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Мои дипломы и квалификация (Скриншот 2) -->
+    <section id="about" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">
+                    Образование и сертификаты
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
+                    Мои дипломы и квалификация
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Постоянно учусь и повышаю квалификацию, чтобы давать лучшие результаты своим ученикам 💙
+                </p>
+            </div>
+
+            <!-- Карточки дипломов (на основе Скриншота 2) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                <!-- Диплом 1 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Высшее образование</span>
+                            <i data-lucide="scroll-text" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Диплом Бакалавра и Диплом Магистра</h3>
+                        <p class="text-sm text-slate-600">
+                            Высшее профильное педагогическое и лингвистическое образование с правом ведения образовательной деятельности.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Государственный образец</span>
+                    </div>
+                </div>
+
+                <!-- Диплом 2 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Международный стандарт</span>
+                            <i data-lucide="globe" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Cambridge Assessment English — TKT</h3>
+                        <p class="text-sm text-slate-600">
+                            Международный сертификат Teaching Knowledge Test, подтверждающий владение современными коммуникативными методиками преподавания.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Подтверждённый сертификат</span>
+                    </div>
+                </div>
+
+                <!-- Диплом 3 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition-colors sm:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Повышение квалификации</span>
+                            <i data-lucide="award" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Удостоверения и сертификаты педагога</h3>
+                        <p class="text-sm text-slate-600">
+                            Регулярные курсы повышения квалификации по онлайн-обучению детей и подростков, подготовке к школьным аттестациям и ОГЭ/ЕГЭ.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Актуальные методики</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 опоры обучения со Скриншота 2 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-yellow flex items-center justify-center shrink-0">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">Постоянное обучение</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Актуальные знания и методики</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-yellow flex items-center justify-center shrink-0">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">Проверенные программы</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Эффективные материалы и подходы</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-yellow flex items-center justify-center shrink-0">
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">Опыт и практика</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Более 10 лет успешной работы</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-yellow flex items-center justify-center shrink-0">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">Индивидуальный подход</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Учёт целей и интересов ученика</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Отзывы учеников и родителей (Скриншоты 3 и 4) -->
+    <section id="reviews" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+                    Ваши дети в надёжных руках
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
+                    Отзывы учеников и родителей
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Родители отмечают не только прогресс в знаниях, но и уверенность и искренний интерес ребёнка к занятиям.
+                </p>
+            </div>
+
+            <!-- Сетка отзывов (объединены отзывы со скриншотов 3 и 4) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Отзыв 1: Егор, 10 лет -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-teal-100 text-teal-700 font-heading font-bold flex items-center justify-center">
+                                    Е
+                                </div>
+                                <div>
+                                    <div class="font-bold text-brand-navy text-base">Егор, 10 лет</div>
+                                    <div class="text-xs text-slate-400">Ученик • Онлайн-формат</div>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400 text-sm" aria-label="5 из 5 звёзд">★★★★★</div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            «Сначала было трудно, но Елена Вячеславовна нашла подход, и теперь Егор с удовольствием занимается английским. Знания заметно улучшились, он стал <span class="text-teal-700 font-semibold">увереннее на уроках</span>!»
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2: Мирон, 8 лет -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-indigo-100 text-indigo-700 font-heading font-bold flex items-center justify-center">
+                                    М
+                                </div>
+                                <div>
+                                    <div class="font-bold text-brand-navy text-base">Мирон, 8 лет</div>
+                                    <div class="text-xs text-slate-400">Ученик • Онлайн-формат</div>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400 text-sm" aria-label="5 из 5 звёзд">★★★★★</div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            «Преподаватель всегда на связи, подробно объясняет и помогает. Мирон стал лучше понимать язык, с удовольствием выполняет задания и <span class="text-indigo-700 font-semibold">делает успехи</span>!»
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3: Милана, 11 лет -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-700 font-heading font-bold flex items-center justify-center">
+                                    М
+                                </div>
+                                <div>
+                                    <div class="font-bold text-brand-navy text-base">Милана, 11 лет</div>
+                                    <div class="text-xs text-slate-400">Ученица • Онлайн-формат</div>
+                                </div>
+                            </div>
+                            <div class="flex text-amber-400 text-sm" aria-label="5 из 5 звёзд">★★★★★</div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            «Очень нравится атмосфера на занятиях! Милана стала увереннее говорить, расширился словарный запас. Видим <span class="text-amber-700 font-semibold">отличный прогресс</span> и искренний интерес к языку!»
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Отзыв 4: Про панкейки (Скриншот 4) -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="text-blue-500 mb-2">
+                            <i data-lucide="quote" class="w-6 h-6 opacity-60"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            «Елена Вячеславовна, спасибо большое! Нам очень нравится. Всё доступно и понятно. Мы даже сразу побежали готовить панкейки.»
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-blue-700">
+                        <i data-lucide="heart" class="w-4 h-4 fill-blue-100"></i>
+                        <span>Дочка стала заниматься с удовольствием</span>
+                    </div>
+                </div>
+
+                <!-- Отзыв 5: Прогресс с первых уроков (Скриншот 4) -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="text-emerald-500 mb-2">
+                            <i data-lucide="quote" class="w-6 h-6 opacity-60"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            «Очень нравится подход к занятиям. Елена легко находит общий язык с ребёнком, всегда интересно и понятно. Результат видим уже на каждом уроке!»
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        <span>Прогресс заметен с первых уроков</span>
+                    </div>
+                </div>
+
+                <!-- Отзыв 6: Навыки чтения (Скриншот 4) -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="text-purple-500 mb-2">
+                            <i data-lucide="quote" class="w-6 h-6 opacity-60"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            «Раньше дочь практически не читала, сейчас читает с удовольствием. Знает буквы, уверенно справляется с заданиями. Занятия проходят легко и продуктивно.»
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-purple-700">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        <span>Улучшились навыки чтения и понимания</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальный призыв к действию (Скриншот 6) -->
+    <section class="py-16 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-navy via-slate-900 to-blue-950 rounded-3xl p-7 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+                <!-- Декоративные круги -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/20 blur-2xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-brand-yellow/15 blur-2xl"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                            Онлайн-занятия
+                        </span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl leading-tight">
+                            Начните с бесплатной диагностики!
+                        </h2>
+
+                        <div class="space-y-3 pt-1">
+                            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/10">
+                                <span class="text-xl">🎁</span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Бесплатный пробный урок</div>
+                                    <div class="text-xs text-slate-300">+ индивидуальный план обучения для вашего ребёнка</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/10">
+                                <span class="text-xl">🔥</span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Скидка 10% на курс</div>
+                                    <div class="text-xs text-slate-300">при записи сразу после пробного занятия</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/10">
+                                <span class="text-xl">💻</span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Формат: ОНЛАЙН (Zoom / Skype)</div>
+                                    <div class="text-xs text-slate-300">Москва, пр. Воскресенские Ворота • Удалённый доступ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Форма быстрой записи прямо на странице -->
+                    <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-xl">
+                        <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Записаться на урок</h3>
+                        <p class="text-xs text-slate-500 mb-4">Оставьте контакты, и я свяжусь с вами для выбора удобного времени</p>
+
+                        <form id="inlineBookingForm" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Ваше имя (родитель или ученик)</label>
+                                <input type="text" name="parentName" required placeholder="Например, Анна" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Возраст ребёнка</label>
+                                    <select name="childAge" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="6-8 лет">6–8 лет</option>
+                                        <option value="9-11 лет" selected>9–11 лет</option>
+                                        <option value="12-14 лет">12–14 лет</option>
+                                        <option value="15-17 лет">15–17 лет</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Мессенджер</label>
+                                    <select name="messenger" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="Telegram">Telegram</option>
+                                        <option value="WhatsApp">WhatsApp</option>
+                                        <option value="Звонок">Позвонить</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Телефон или @ник в Telegram</label>
+                                <input type="text" name="contact" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-navy font-heading font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>ЗАПИСАТЬСЯ НА ДИАГНОСТИКУ</span>
+                            </button>
+
+                            <div class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1 pt-0.5">
+                                <i data-lucide="lock" class="w-3 h-3"></i>
+                                <span>Места ограничены • Никакого спама</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-heading font-bold text-white text-lg">Елена Вячеславовна</div>
+                <div class="text-xs text-slate-400 mt-1">Репетитор английского языка для детей 6–17 лет • Cambridge TKT</div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-xs">
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3.5 py-2 rounded-xl text-slate-300">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-yellow"></i>
+                    <span>Москва, пр. Воскресенские Ворота</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3.5 py-2 rounded-xl text-slate-300">
+                    <i data-lucide="laptop" class="w-4 h-4 text-blue-400"></i>
+                    <span>Работа на удалённом доступе (Zoom / Skype)</span>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500">
+                © 2026 Все права защищены
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно записи (открывается при клике на любую кнопку тарифа) -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer" aria-label="Закрыть">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Онлайн-запись</span>
+            </div>
+
+            <h3 class="font-heading font-extrabold text-xl text-brand-navy">Запись на занятие</h3>
+            <p id="selectedServiceBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl mt-2 mb-4">
+                Выбрано: Диагностика — пробный урок
+            </p>
+
+            <form id="modalBookingForm" class="space-y-3.5">
+                <input type="hidden" id="selectedServiceInput" name="service" value="">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Как к вам обращаться?</label>
+                    <input type="text" required placeholder="Ваше имя" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Возраст ребёнка</label>
+                    <input type="text" required placeholder="Например: 10 лет (4 класс)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Телефон или Telegram для связи</label>
+                    <input type="text" required placeholder="+7 (___) ___-__-__ или @username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-brand-navy hover:bg-slate-800 text-white font-heading font-bold text-sm py-3.5 rounded-xl shadow-md transition-colors cursor-pointer">
+                    Отправить заявку
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление об успешной отправке (вместо alert) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-brand-navy text-white p-4 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <div class="font-heading font-bold text-sm">Заявка успешно отправлена!</div>
+            <p class="text-xs text-slate-300 mt-1">Елена Вячеславовна скоро свяжется с вами в мессенджере для согласования времени бесплатной диагностики.</p>
+        </div>
+    </div>
+
+    <!-- Скрипты интерактивности -->
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Управление модальным окном записи
+        const bookingModal = document.getElementById('bookingModal');
+        const selectedServiceBadge = document.getElementById('selectedServiceBadge');
+        const selectedServiceInput = document.getElementById('selectedServiceInput');
+
+        function openBookingModal(serviceName) {
+            selectedServiceBadge.textContent = 'Направление: ' + serviceName;
+            selectedServiceInput.value = serviceName;
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        // Закрытие модалки при клике на фон
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) {
+                closeBookingModal();
+            }
+        });
+
+        // Показ красивого уведомления об отправке заявки
+        function showSuccessToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Обработка обеих форм записи
+        document.getElementById('inlineBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.reset();
+            showSuccessToast();
+        });
+
+        document.getElementById('modalBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.reset();
+            closeBookingModal();
+            showSuccessToast();
+        });
+    </script>
+</body>
+</html>
